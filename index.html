@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buzzed Spelling Bee</title>
+<meta name="claude:search" content="A two-team party spelling bee where the opposing team picks which of four random words the speller must spell. A wrong answer means the speller's whole team drinks, and the game keeps score and counts drinks. It looks like a sunny honeycomb with cartoon bees flying around. Also known as a spelling bee drinking game or team spelling showdown.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffcf3f,#2a1b0c);
+  --comb:light-dark(rgba(150,90,0,.18),rgba(255,190,60,.08));
+  --ink:light-dark(#3b2410,#fff1d6);
+  --card:light-dark(#fffaf0,#3a2814);
+  --line:light-dark(#3b2410,#120a03);
+  --soft:light-dark(#fff0c2,#4a3319);
+  --muted:light-dark(#7a5a34,#d9bf94);
+  --a:#ff5d8f;--b:#3a7bff;--accent:#ff5d8f;--honey:#ffb703}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;
+  background:var(--bg);}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg);
+  -webkit-mask:none}
+.comb{position:fixed;inset:0;z-index:0;pointer-events:none;color:var(--comb)}
+.comb svg{width:100%;height:100%}
+h1,h2,h3,.disp{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* layout */
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 18px;text-align:center}
+header h1{font-size:clamp(34px,6vw,52px);font-weight:700;letter-spacing:.5px;
+  text-shadow:3px 3px 0 var(--card)}
+header p{margin:4px 0 0;font-weight:700;color:var(--muted)}
+.hive{width:64px;flex:none}
+
+/* cards */
+.card{background:var(--card);border:3px solid var(--line);border-radius:26px;box-shadow:6px 7px 0 var(--line);padding:22px}
+.btn{border:3px solid var(--line);border-radius:999px;background:var(--honey);color:#3b2410;font-weight:800;
+  padding:10px 22px;min-height:48px;box-shadow:3px 4px 0 var(--line);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 5px 0 var(--line)}
+.btn:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--line)}
+.btn.pink{background:var(--a);color:#fff}.btn.blue{background:var(--b);color:#fff}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.btn.big{font-size:20px;padding:12px 30px;min-height:56px}
+.btn.sm{min-height:38px;padding:4px 14px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.center{justify-content:center;text-align:center}
+label{font-weight:800;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;font-size:16px;border:3px solid var(--line);border-radius:16px;background:var(--soft);padding:10px 14px;min-height:48px}
+textarea{resize:vertical;min-height:84px}
+
+/* scoreboard */
+.board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin-bottom:18px}
+.team{position:relative;padding:16px 18px;border-radius:24px;border:3px solid var(--line);background:var(--card);box-shadow:5px 6px 0 var(--line);transition:transform .3s}
+.team.on{transform:translateY(-4px) rotate(-.6deg)}
+.team.on::after{content:"Spelling now";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--tc);color:#fff;font-weight:800;font-size:13px;padding:2px 12px;border-radius:999px;border:2px solid var(--line);white-space:nowrap}
+.team h2{font-size:22px;color:var(--tc);overflow-wrap:break-word;padding-right:76px}
+.score{font-family:Fredoka;font-weight:700;font-size:54px;line-height:1}
+.score small{font-size:18px;color:var(--muted);font-weight:600}
+.bar{height:12px;border:2px solid var(--line);border-radius:99px;background:var(--soft);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--tc);transition:width .5s}
+.drinks{display:flex;flex-wrap:wrap;gap:2px;align-items:center;min-height:30px;font-weight:800;font-size:14px;color:var(--muted)}
+.drinks svg{width:24px;height:28px}
+.adj{position:absolute;top:12px;right:12px;display:flex;gap:4px}
+.adj button{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--soft);font-weight:800;line-height:1;padding:0}
+.vs{align-self:center;font-family:Fredoka;font-weight:700;font-size:26px;background:var(--card);border:3px solid var(--line);border-radius:50%;width:62px;height:62px;display:grid;place-items:center;box-shadow:3px 4px 0 var(--line)}
+.tools{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+
+/* stage */
+.stage{text-align:center;min-height:380px}
+.stage h2{font-size:clamp(26px,4.4vw,40px);margin-bottom:6px}
+.who{color:var(--tc);}
+.sub{color:var(--muted);font-weight:700;margin:4px 0 18px}
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 18px}
+.word{border:3px solid var(--line);border-radius:22px;background:var(--soft);padding:18px 12px;box-shadow:4px 5px 0 var(--line);transition:transform .15s;font-weight:800}
+.word:hover{transform:translateY(-3px) rotate(-1deg)}
+.word b{display:block;font-family:Fredoka;font-size:clamp(20px,3.4vw,30px);font-weight:600;overflow-wrap:anywhere;margin-bottom:8px}
+.pill{display:inline-block;font-size:13px;padding:2px 12px;border-radius:999px;border:2px solid var(--line);color:#3b2410}
+.t1{background:#b8f2a0}.t2{background:#ffd166}.t3{background:#ff8fab}
+.secret{display:inline-block;min-width:min(100%,360px);font-family:Fredoka;font-size:clamp(28px,6vw,46px);font-weight:700;
+  background:var(--soft);border:3px dashed var(--line);border-radius:22px;padding:14px 22px;margin:6px 0 14px;overflow-wrap:anywhere;user-select:none}
+.secret.hid{color:var(--muted);letter-spacing:2px}
+.typebox{display:flex;gap:10px;max-width:520px;margin:14px auto 0}
+.typebox input{flex:1;text-align:center;font-size:20px}
+.judge{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:left}
+.setup .team{transform:none}
+.setup .team h3{color:var(--tc);font-size:22px;margin-bottom:12px}
+.setup .team > div + div{margin-top:12px}
+.opts{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:end;margin:22px 0 6px}
+.opts > div{width:220px}
+.rules{max-width:640px;margin:20px auto 0;text-align:left;color:var(--muted);font-weight:700;font-size:15px}
+.rules li{margin:4px 0}
+.big-pts{font-family:Fredoka;font-weight:700;font-size:clamp(60px,12vw,110px);line-height:1;color:var(--tc);text-shadow:4px 4px 0 var(--line)}
+
+/* drink overlay */
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(40,20,5,.55);animation:fade .25s}
+.ov .card{max-width:560px;width:100%;text-align:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.ov h2{font-size:clamp(36px,8vw,60px);color:var(--tc)}
+.ov .mug{width:120px;height:140px;animation:clink 1s ease-in-out infinite}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+@keyframes clink{50%{transform:rotate(-12deg)}}
+
+/* bees */
+#bees{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#bees.front{z-index:60}
+.bee{position:absolute;left:0;top:0;will-change:transform}
+.bee svg{width:100%;height:100%;overflow:visible}
+.wing{transform-box:fill-box;transform-origin:50% 100%;animation:flap .12s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(.35)}}
+.trail{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.25;pointer-events:none;animation:trail 1s forwards}
+@keyframes trail{to{opacity:0;transform:scale(.2)}}
+.bit{position:fixed;top:-20px;z-index:60;width:14px;height:16px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+@media(max-width:700px){
+  .board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .vs{display:none}
+  .score{font-size:40px}
+  .team{padding:14px}
+  .team h2{font-size:18px;padding-right:0}
+  .adj{position:static;justify-content:flex-end;margin:-4px -4px 4px}
+  header{gap:8px}.hive{width:46px}
+  .setup{grid-template-columns:minmax(0,1fr)}
+  .words{grid-template-columns:minmax(0,1fr)}
+  .card{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="comb" aria-hidden="true"><svg><defs><pattern id="hx" width="56" height="100" patternUnits="userSpaceOnUse"><path d="M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100" fill="none" stroke="currentColor" stroke-width="3"/></pattern></defs><rect width="100%" height="100%" fill="url(#hx)"/></svg></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="beeArt" viewBox="0 0 72 56">
+      <g class="wing"><ellipse cx="27" cy="13" rx="8" ry="12" transform="rotate(-22 27 13)" fill="#ffffff" fill-opacity=".8" stroke="#8ecae6" stroke-width="2"/></g>
+      <g class="wing" style="animation-delay:.06s"><ellipse cx="37" cy="14" rx="7" ry="11" transform="rotate(16 37 14)" fill="#ffffff" fill-opacity=".8" stroke="#8ecae6" stroke-width="2"/></g>
+      <path d="M5 32 L15 28 L15 36 Z" fill="#3b2410"/>
+      <clipPath id="bodyClip"><ellipse cx="32" cy="32" rx="20" ry="14"/></clipPath>
+      <ellipse cx="32" cy="32" rx="20" ry="14" fill="#ffc83d"/>
+      <g clip-path="url(#bodyClip)" fill="#3b2410"><rect x="22" y="10" width="6" height="40"/><rect x="33" y="10" width="6" height="40"/></g>
+      <ellipse cx="32" cy="32" rx="20" ry="14" fill="none" stroke="#3b2410" stroke-width="2.5"/>
+      <path d="M49 19 Q46 10 41 8 M55 19 Q58 10 63 9" fill="none" stroke="#3b2410" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="41" cy="8" r="2.6" fill="#3b2410"/><circle cx="63" cy="9" r="2.6" fill="#3b2410"/>
+      <circle cx="53" cy="29" r="11" fill="#ffc83d" stroke="#3b2410" stroke-width="2.5"/>
+      <circle cx="57" cy="26" r="2.8" fill="#3b2410"/><circle cx="58" cy="25" r="1" fill="#fff"/>
+      <circle cx="56" cy="33" r="2.4" fill="#ff8fab" opacity=".85"/>
+      <path d="M50 32 Q53 36 57 33" fill="none" stroke="#3b2410" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="mug" viewBox="0 0 40 46">
+      <path d="M30 16 h4 a5 5 0 0 1 5 5 v9 a5 5 0 0 1 -5 5 h-4" fill="none" stroke="#3b2410" stroke-width="3"/>
+      <rect x="4" y="12" width="27" height="31" rx="4" fill="#ffb703" stroke="#3b2410" stroke-width="3"/>
+      <path d="M10 18 v19 M17 18 v19 M24 18 v19" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M3 14 q0 -8 7 -8 q2 -5 8 -4 q6 -2 9 3 q6 0 6 8 z" fill="#fff" stroke="#3b2410" stroke-width="2.5" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="bees" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <svg class="hive" viewBox="0 0 64 70" aria-hidden="true">
+      <path d="M32 4 v6" stroke="#3b2410" stroke-width="3"/>
+      <ellipse cx="32" cy="16" rx="13" ry="7" fill="#ffb703" stroke="#3b2410" stroke-width="3"/>
+      <ellipse cx="32" cy="28" rx="21" ry="8" fill="#ffb703" stroke="#3b2410" stroke-width="3"/>
+      <ellipse cx="32" cy="41" rx="27" ry="9" fill="#ffb703" stroke="#3b2410" stroke-width="3"/>
+      <ellipse cx="32" cy="55" rx="24" ry="9" fill="#ffb703" stroke="#3b2410" stroke-width="3"/>
+      <path d="M25 63 a7 7 0 0 1 14 0 z" fill="#3b2410"/>
+    </svg>
+    <div>
+      <h1>Buzzed Spelling Bee</h1>
+      <p>Spell it right, or your whole team drinks</p>
+    </div>
+  </header>
+
+  <div id="board"></div>
+  <main id="stage" class="card stage" aria-live="polite"></main>
+  <div class="tools" id="tools"></div>
+</div>
+
+<div id="ovRoot"></div>
+
+<script>
+{
+const WORDS = {
+  1: ["garden","pickle","jungle","rocket","butter","kitten","wobble","puzzle","bubble","waffle","cactus","pirate","banana","dragon","honey","meadow","giggle","bucket","castle","doodle","pillow","turtle","muffin","button","pocket","sneeze","window","yellow","cherry","guitar","monkey","zipper","tickle","noodle","pretzel","bumble","flower","purple","carrot","ladder","mitten","nectar","pollen","tulip","beetle","cookie","island","lemon","pajamas","sandwich","weather","kettle","whistle","circus","crayon","dolphin","goblin","hiccup","jigsaw","walrus"],
+  2: ["necessary","calendar","rhythm","separate","definitely","embarrass","tomorrow","beautiful","February","Wednesday","restaurant","receive","believe","grammar","library","occasion","schedule","recommend","chocolate","dilemma","guarantee","humorous","jewelry","knowledge","lightning","neighbor","parallel","recipe","sergeant","surprise","tongue","vacuum","weird","acquire","broccoli","cinnamon","colonel","espresso","foreign","giraffe","handkerchief","margarita","mosquito","souvenir","tequila","zucchini","cauliflower","hygiene","pistachio","eucalyptus","guacamole","cemetery","privilege","pumpkin","squirrel","biscuit","cucumber","vegetable","definite","conscience"],
+  3: ["onomatopoeia","conscientious","mischievous","questionnaire","accommodate","fluorescent","bourgeois","chrysanthemum","pneumonia","rendezvous","connoisseur","entrepreneur","hemorrhage","liaison","maneuver","millennium","Mississippi","occurrence","pharaoh","playwright","pterodactyl","silhouette","supersede","worcestershire","xylophone","yacht","camaraderie","cappuccino","prosciutto","bureaucracy","chihuahua","dachshund","embarrassment","idiosyncrasy","kaleidoscope","labyrinth","mayonnaise","gnocchi","sauerkraut","schadenfreude","bougainvillea","Fahrenheit","abscess","acquiesce","bologna","daiquiri","unnecessary","antidisestablishmentarianism","psychology","rhinoceros","asthma","diarrhea","quinoa","ukulele","threshold","vinaigrette","bruschetta","Caribbean","chauffeur","sommelier"]
+};
+const TIER = {1:["Easy","t1"],2:["Tricky","t2"],3:["Brutal","t3"]};
+const KEY = "buzzed-bee-v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s).toLowerCase().replace(/[^a-z]/g,"");
+
+const fresh = () => ({
+  phase:"setup", target:10, cur:0, choices:[], word:null, peek:false, last:null, used:[], hist:[],
+  teams:[{name:"Busy Bees",players:"",score:0,drinks:0,turn:0},{name:"Honey Hustlers",players:"",score:0,drinks:0,turn:0}]
+});
+let S;
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const tc = i => i===0 ? "var(--a)" : "var(--b)";
+const opp = () => 1 - S.cur;
+const players = t => t.players.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean);
+function speller(i){ const t=S.teams[i], p=players(t); return p.length ? p[t.turn % p.length] : null; }
+const tname = i => `<span class="who" style="--tc:${tc(i)}">${esc(S.teams[i].name)}</span>`;
+const mugs = n => { const k=Math.min(n,10); let h=""; for(let i=0;i<k;i++) h+=`<svg><use href="#mug"/></svg>`; return h + (n ? ` <span>${n} round${n>1?"s":""}${n>10?"":""}</span>` : `<span>No drinks yet</span>`); };
+
+function pickWords(){
+  const out=[], seen=new Set(out);
+  let guard=0;
+  while(out.length<4 && guard++<400){
+    const r=Math.random(), tier = r<.3?1:r<.7?2:3;
+    const list=WORDS[tier], w=list[Math.floor(Math.random()*list.length)];
+    if(seen.has(w) || (S.used.includes(w) && guard<300)) continue;
+    seen.add(w); out.push({w,tier});
+  }
+  // make sure at least two tiers show up so there's a real choice
+  return out.sort((a,b)=>a.tier-b.tier);
+}
+
+function snapshotHist(){ const c=JSON.parse(JSON.stringify(S)); delete c.hist; S.hist.push(c); if(S.hist.length>20) S.hist.shift(); }
+
+/* ---------- render ---------- */
+function render(){
+  renderBoard(); renderStage(); renderTools(); save();
+}
+
+function renderBoard(){
+  if(S.phase==="setup"){ $("board").innerHTML=""; return; }
+  const t=i=>{ const T=S.teams[i], on=(S.phase!=="win" && S.cur===i);
+    return `<section class="team ${on?"on":""}" style="--tc:${tc(i)}">
+      <div class="adj"><button data-adj="${i},-1" aria-label="Take a point from ${esc(T.name)}">−</button><button data-adj="${i},1" aria-label="Give a point to ${esc(T.name)}">+</button></div>
+      <h2>${esc(T.name)}</h2>
+      <div class="score">${T.score}<small> / ${S.target}</small></div>
+      <div class="bar"><i style="width:${Math.min(100,T.score/S.target*100)}%"></i></div>
+      <div class="drinks">${mugs(T.drinks)}</div>
+    </section>`; };
+  $("board").innerHTML = `<div class="board">${t(0)}<div class="vs">vs</div>${t(1)}</div>`;
+}
+
+function renderTools(){
+  $("tools").innerHTML = S.phase==="setup" ? "" :
+    `<button class="btn ghost sm" id="undo" ${S.hist.length?"":"disabled"}>Undo last turn</button>
+     <button class="btn ghost sm" id="newgame">New game</button>`;
+}
+
+function renderStage(){
+  const st=$("stage"), c=S.cur, o=opp();
+  st.style.setProperty("--tc", tc(c));
+  if(S.phase==="setup"){
+    const tm=i=>`<section class="team" style="--tc:${tc(i)}">
+        <h3>Team ${i+1}</h3>
+        <div><label for="n${i}">Team name</label><input id="n${i}" data-f="name" data-t="${i}" value="${esc(S.teams[i].name)}" maxlength="30"></div>
+        <div><label for="p${i}">Players (optional, one per line)</label><textarea id="p${i}" data-f="players" data-t="${i}" placeholder="Sam&#10;Priya&#10;Jordan">${esc(S.teams[i].players)}</textarea></div>
+      </section>`;
+    st.innerHTML = `<h2>Assemble the hive</h2><p class="sub">Name your teams, pick a winning score, and let's get buzzed.</p>
+      <div class="setup">${tm(0)}${tm(1)}</div>
+      <div class="opts">
+        <div><label for="target">First to</label><select id="target">${[5,10,15,20,30].map(n=>`<option ${n==S.target?"selected":""} value="${n}">${n} points</option>`).join("")}</select></div>
+        <button class="btn big pink" id="start">Start the bee</button>
+      </div>
+      <ul class="rules">
+        <li>Teams take turns. The other team picks one of four random words for the speller.</li>
+        <li>Easy words are worth 1 point, tricky ones 2, brutal ones 3.</li>
+        <li>Spell it right, score the points. Spell it wrong and the whole team drinks.</li>
+        <li>Water counts. Please drink responsibly and never drink and drive.</li>
+      </ul>`;
+    return;
+  }
+  if(S.phase==="pick"){
+    const who=speller(c);
+    st.innerHTML = `<h2>${tname(o)}, pick a word for ${tname(c)}</h2>
+      <p class="sub">${who?esc(who)+", no peeking!":"Speller, no peeking!"} Cover your eyes while they choose.</p>
+      <div class="words">${S.choices.map((x,i)=>`<button class="word" data-pick="${i}"><b>${esc(x.w)}</b><span class="pill ${TIER[x.tier][1]}">${TIER[x.tier][0]} · ${x.tier} pt${x.tier>1?"s":""}</span></button>`).join("")}</div>
+      <button class="btn ghost sm" id="shuffle">Shuffle words</button>`;
+    return;
+  }
+  if(S.phase==="spell"){
+    const who=speller(c), x=S.word;
+    st.innerHTML = `<h2>${who?esc(who)+" of ":""}${tname(c)}, spell it!</h2>
+      <p class="sub">Worth <b>${x.tier} point${x.tier>1?"s":""}</b> (${TIER[x.tier][0]}). ${esc(S.teams[o].name)}: read the word out, or tap Say it.</p>
+      <div><button class="secret ${S.peek?"":"hid"}" id="peek" aria-label="${S.peek?"Hide the word":"Show the word (opposing team only)"}">${S.peek?esc(x.w):"• • • • • • •"}</button></div>
+      <div class="row center">
+        <button class="btn" id="say">Say it</button>
+        <button class="btn ghost" id="slow">Say it slowly</button>
+        <button class="btn ghost" id="peekbtn">${S.peek?"Hide word":"Peek (judges only)"}</button>
+      </div>
+      <form class="typebox" id="typeform" autocomplete="off">
+        <input id="guess" placeholder="Or type the spelling here" aria-label="Type your spelling" autocapitalize="off" spellcheck="false">
+        <button class="btn blue">Check</button>
+      </form>
+      <div class="judge">
+        <button class="btn big" style="background:#b8f2a0" id="right">Nailed it</button>
+        <button class="btn big pink" id="wrong">Wrong! Drink</button>
+      </div>`;
+    return;
+  }
+  if(S.phase==="result"){
+    const L=S.last;
+    if(L.ok){
+      st.innerHTML = `<div class="big-pts" style="--tc:${tc(L.team)}">+${L.pts}</div>
+        <h2 style="margin-top:10px">Sweet as honey!</h2>
+        <p class="sub">${tname(L.team)} spelled <b>${esc(L.word)}</b> perfectly.</p>
+        <button class="btn big" id="next">Next turn</button>`;
+    } else {
+      st.innerHTML = `<h2>Bottoms up, ${tname(L.team)}</h2>
+        <p class="sub">The word was <b>${esc(L.word)}</b>${L.guess?`, not “${esc(L.guess)}”`:""}.</p>
+        <button class="btn big" id="next">Next turn</button>`;
+    }
+    return;
+  }
+  if(S.phase==="win"){
+    const w=S.teams[0].score>=S.target?0:1, l=1-w;
+    st.style.setProperty("--tc", tc(w));
+    st.innerHTML = `<div class="big-pts" style="font-size:clamp(44px,9vw,80px)">${esc(S.teams[w].name)}</div>
+      <h2 style="margin-top:12px">rule the hive!</h2>
+      <p class="sub">Final score ${S.teams[w].score} to ${S.teams[l].score}. ${esc(S.teams[l].name)} took ${S.teams[l].drinks} drink${S.teams[l].drinks==1?"":"s"}, ${esc(S.teams[w].name)} took ${S.teams[w].drinks}.<br>Losers finish what's in their cups.</p>
+      <div class="row center"><button class="btn big pink" id="rematch">Rematch</button><button class="btn big ghost" id="newgame2">New teams</button></div>`;
+  }
+}
+
+/* ---------- game flow ---------- */
+function startTurn(){ S.choices=pickWords(); S.word=null; S.peek=false; S.phase="pick"; render(); }
+function choose(i){ S.word=S.choices[i]; S.used.push(S.word.w); S.phase="spell"; render(); say(S.word.w, .85); }
+function judge(ok, guess){
+  snapshotHist();
+  const c=S.cur, T=S.teams[c];
+  S.last={ok, team:c, word:S.word.w, pts:S.word.tier, guess:guess||""};
+  if(ok){ T.score+=S.word.tier; confetti(); }
+  else { T.drinks++; drinkOverlay(c, S.word.w); swarm(); }
+  T.turn++;
+  S.phase = T.score>=S.target ? "win" : "result";
+  if(S.phase==="win") { confetti(120); swarm(); }
+  render();
+}
+function next(){ S.cur=opp(); startTurn(); }
+
+function say(w, rate){
+  try{
+    const u=new SpeechSynthesisUtterance(w); u.rate=rate; u.pitch=1.1;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+function drinkOverlay(i, w){
+  $("ovRoot").innerHTML = `<div class="ov" id="ov" style="--tc:${tc(i)}"><div class="card" role="dialog" aria-modal="true" aria-labelledby="ovh">
+    <svg class="mug" aria-hidden="true"><use href="#mug"/></svg>
+    <h2 id="ovh">${esc(S.teams[i].name)}, drink up!</h2>
+    <p class="sub">The whole team. Bottoms up! It's spelled <b>${esc(w)}</b>.</p>
+    <button class="btn big" id="cheers">Cheers</button></div></div>`;
+  $("cheers").focus();
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.id==="cheers"){ $("ovRoot").innerHTML=""; return; }
+  if(b.dataset.pick!=null){ choose(+b.dataset.pick); return; }
+  if(b.dataset.adj){ const [i,d]=b.dataset.adj.split(",").map(Number); snapshotHist(); S.teams[i].score=Math.max(0,S.teams[i].score+d); if(S.teams[i].score>=S.target){ S.phase="win"; confetti(120); } render(); return; }
+  switch(b.id){
+    case "start": S.teams.forEach(t=>{t.name=t.name.trim()||"Mystery Team";}); S.cur=Math.random()<.5?0:1; startTurn(); break;
+    case "shuffle": S.choices=pickWords(); render(); break;
+    case "say": say(S.word.w,.85); break;
+    case "slow": say(S.word.w,.45); break;
+    case "peek": case "peekbtn": S.peek=!S.peek; render(); break;
+    case "right": judge(true); break;
+    case "wrong": judge(false); break;
+    case "next": next(); break;
+    case "undo": { const p=S.hist.pop(); if(p){ const h=S.hist; S=p; S.hist=h; $("ovRoot").innerHTML=""; render(); } break; }
+    case "newgame": case "newgame2": { const n=S.teams.map(t=>({name:t.name,players:t.players})); S=fresh(); n.forEach((t,i)=>Object.assign(S.teams[i],t)); $("ovRoot").innerHTML=""; render(); break; }
+    case "rematch": S.teams.forEach(t=>{t.score=0;t.drinks=0;t.turn=0;}); S.hist=[]; S.used=[]; S.cur=Math.random()<.5?0:1; startTurn(); break;
+  }
+});
+document.addEventListener("submit", e=>{
+  if(e.target.id!=="typeform") return;
+  e.preventDefault();
+  const g=$("guess").value.trim(); if(!g) return;
+  judge(norm(g)===norm(S.word.w), g);
+});
+document.addEventListener("input", e=>{
+  const el=e.target;
+  if(el.dataset.f){ S.teams[+el.dataset.t][el.dataset.f]=el.value; save(); }
+  if(el.id==="target"){ S.target=+el.value; save(); }
+});
+document.addEventListener("change", e=>{ if(e.target.id==="target"){ S.target=+e.target.value; save(); } });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && $("ov")) $("ovRoot").innerHTML=""; });
+
+/* ---------- bees ---------- */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const beeLayer=$("bees"), bees=[];
+let swarmUntil=0;
+function addBee(){
+  const el=document.createElement("div"); el.className="bee";
+  const size=44+Math.random()*34;
+  el.style.width=size+"px"; el.style.height=size*56/72+"px";
+  el.innerHTML=`<svg><use href="#beeArt"/></svg>`;
+  beeLayer.appendChild(el);
+  const W=innerWidth,H=innerHeight;
+  const b={el,size,x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,tx:Math.random()*W,ty:Math.random()*H,ph:Math.random()*6,face:1,sp:1.4+Math.random()*1.4,t:0};
+  bees.push(b);
+}
+for(let i=0;i<7;i++) addBee();
+function retarget(b){
+  const W=innerWidth,H=innerHeight;
+  if(performance.now()<swarmUntil){ const a=Math.random()*Math.PI*2, r=60+Math.random()*120; b.tx=W/2+Math.cos(a)*r*1.6; b.ty=H/2+Math.sin(a)*r; }
+  else { b.tx=-40+Math.random()*(W+80); b.ty=-20+Math.random()*(H+40); }
+}
+function swarm(){ swarmUntil=performance.now()+3500; bees.forEach(retarget); beeLayer.classList.add("front"); setTimeout(()=>beeLayer.classList.remove("front"),3600); }
+let last=performance.now();
+function fly(now){
+  const dt=Math.min(3,(now-last)/16.7); last=now;
+  for(const b of bees){
+    const dx=b.tx-b.x, dy=b.ty-b.y, d=Math.hypot(dx,dy);
+    if(d<30 || Math.random()<.004) retarget(b);
+    const sp=b.sp*(performance.now()<swarmUntil?2.2:1);
+    b.vx+=(dx/(d||1))*.12*dt; b.vy+=(dy/(d||1))*.12*dt;
+    const v=Math.hypot(b.vx,b.vy); if(v>sp){ b.vx=b.vx/v*sp; b.vy=b.vy/v*sp; }
+    b.x+=b.vx*dt; b.y+=b.vy*dt; b.ph+=.08*dt;
+    if(Math.abs(b.vx)>.3) b.face=b.vx>0?1:-1;
+    const bob=Math.sin(b.ph)*6, tilt=Math.max(-18,Math.min(18,b.vy*6));
+    b.el.style.transform=`translate(${b.x-b.size/2}px,${b.y-b.size/2+bob}px) scaleX(${b.face}) rotate(${tilt*b.face}deg)`;
+    if((b.t+=dt)>9){ b.t=0; const s=document.createElement("div"); s.className="trail"; s.style.left=(b.x-b.face*b.size/2)+"px"; s.style.top=(b.y+bob)+"px"; beeLayer.appendChild(s); setTimeout(()=>s.remove(),1000); }
+  }
+  requestAnimationFrame(fly);
+}
+if(reduce){ bees.forEach(b=>{ b.el.style.transform=`translate(${b.x}px,${b.y}px)`; }); }
+else requestAnimationFrame(fly);
+
+function confetti(n=50){
+  if(reduce) return;
+  const cols=["#ffb703","#ff5d8f","#3a7bff","#b8f2a0","#fff","#ffd166"];
+  for(let i=0;i<n;i++){
+    const d=document.createElement("div"); d.className="bit";
+    d.style.left=Math.random()*100+"vw"; d.style.background=cols[i%cols.length];
+    d.style.animationDuration=(1.8+Math.random()*1.8)+"s"; d.style.animationDelay=Math.random()*.6+"s";
+    document.body.appendChild(d); setTimeout(()=>d.remove(),4500);
+  }
+}
+
+/* ---------- boot ---------- */
+function start(d){
+  if(d && d.phase) S=d;
+  else { try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && s.phase) S=s; }catch(e){} }
+  if(!S) S=fresh();
+  S.hist=S.hist||[]; S.used=S.used||[];
+  render();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

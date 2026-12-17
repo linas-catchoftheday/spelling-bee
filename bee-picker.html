@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pick your bee</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ffcf3f;color:#3b2410;font:16px/1.5 Nunito,system-ui,sans-serif;padding:24px 16px 40px}
+h1,h2{font-family:Fredoka,sans-serif;margin:0;line-height:1.05}
+h1{text-align:center;font-size:clamp(32px,5vw,48px)} .lead{text-align:center;font-weight:800;margin:6px 0 24px}
+.grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:#fffaf0;border:3px solid #3b2410;border-radius:26px;box-shadow:6px 7px 0 #3b2410;padding:16px;text-align:center}
+.card h2{font-size:26px;margin-top:12px} .card p{margin:6px 0 12px;font-weight:600}
+.sky{position:relative;height:230px;border-radius:18px;background:#fff0c2;border:2px dashed #3b2410;overflow:hidden;display:grid;place-items:center}
+.hero{width:min(80%,220px);animation:hover 2.2s ease-in-out infinite}
+.sizes{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:800;color:#7a5a34}
+.flyer{position:absolute;left:0;top:0} .flyer svg{width:100%;height:100%;overflow:visible}
+.wing{transform-box:fill-box;transform-origin:50% 100%;animation:flap .12s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(.35)}} @keyframes hover{50%{transform:translateY(-8px) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="b-classic" viewBox="0 0 72 56">
+      <g class="wing"><ellipse cx="27" cy="13" rx="8" ry="12" transform="rotate(-22 27 13)" fill="#ffffff" fill-opacity=".8" stroke="#8ecae6" stroke-width="2"/></g>
+      <g class="wing" style="animation-delay:.06s"><ellipse cx="37" cy="14" rx="7" ry="11" transform="rotate(16 37 14)" fill="#ffffff" fill-opacity=".8" stroke="#8ecae6" stroke-width="2"/></g>
+      <path d="M5 32 L15 28 L15 36 Z" fill="#3b2410"/>
+      <clipPath id="classic-bodyClip"><ellipse cx="32" cy="32" rx="20" ry="14"/></clipPath>
+      <ellipse cx="32" cy="32" rx="20" ry="14" fill="#ffc83d"/>
+      <g clip-path="url(#classic-bodyClip)" fill="#3b2410"><rect x="22" y="10" width="6" height="40"/><rect x="33" y="10" width="6" height="40"/></g>
+      <ellipse cx="32" cy="32" rx="20" ry="14" fill="none" stroke="#3b2410" stroke-width="2.5"/>
+      <path d="M49 19 Q46 10 41 8 M55 19 Q58 10 63 9" fill="none" stroke="#3b2410" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="41" cy="8" r="2.6" fill="#3b2410"/><circle cx="63" cy="9" r="2.6" fill="#3b2410"/>
+      <circle cx="53" cy="29" r="11" fill="#ffc83d" stroke="#3b2410" stroke-width="2.5"/>
+      <circle cx="49.5" cy="26" r="2.6" fill="#3b2410"/><circle cx="50.4" cy="25" r=".9" fill="#fff"/>
+      <circle cx="57" cy="26" r="2.6" fill="#3b2410"/><circle cx="57.9" cy="25" r=".9" fill="#fff"/>
+      <circle cx="46.5" cy="31" r="2" fill="#ff8fab" opacity=".85"/><circle cx="60" cy="31" r="2" fill="#ff8fab" opacity=".85"/>
+      <path d="M50.5 31.5 Q53.3 35 56 31.5" fill="none" stroke="#3b2410" stroke-width="2" stroke-linecap="round"/>
+    </symbol><symbol id="b-party" viewBox="0 0 72 56">
+      <g class="wing"><ellipse cx="27" cy="13" rx="8" ry="12" transform="rotate(-22 27 13)" fill="#ffffff" fill-opacity=".8" stroke="#8ecae6" stroke-width="2"/></g>
+      <g class="wing" style="animation-delay:.06s"><ellipse cx="37" cy="14" rx="7" ry="11" transform="rotate(16 37 14)" fill="#ffffff" fill-opacity=".8" stroke="#8ecae6" stroke-width="2"/></g>
+      <path d="M5 32 L15 28 L15 36 Z" fill="#3b2410"/>
+      <clipPath id="party-bodyClip"><ellipse cx="32" cy="32" rx="20" ry="14"/></clipPath>
+      <ellipse cx="32" cy="32" rx="20" ry="14" fill="#ffc83d"/>
+      <g clip-path="url(#party-bodyClip)" fill="#3b2410"><rect x="22" y="10" width="6" height="40"/><rect x="33" y="10" width="6" height="40"/></g>
+      <ellipse cx="32" cy="32" rx="20" ry="14" fill="none" stroke="#3b2410" stroke-width="2.5"/>
+      <path d="M49 19 Q46 10 41 8 M57 19 Q60 11 64 10" fill="none" stroke="#3b2410" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="41" cy="8" r="2.6" fill="#3b2410"/><circle cx="64" cy="10" r="2.6" fill="#3b2410"/>
+      <circle cx="53" cy="29" r="11" fill="#ffc83d" stroke="#3b2410" stroke-width="2.5"/>
+      <path d="M46.5 20.5 L55 4 L59.5 19 Q53 21.5 46.5 20.5 Z" fill="#ff5d8f" stroke="#3b2410" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="51.5" cy="16" r="1.4" fill="#fff"/><circle cx="56.2" cy="14.5" r="1.3" fill="#ffb703"/><circle cx="54.3" cy="10" r="1.1" fill="#fff"/>
+      <circle cx="55" cy="3.6" r="2.4" fill="#ffb703" stroke="#3b2410" stroke-width="1.6"/>
+      <circle cx="49.5" cy="26" r="2.6" fill="#3b2410"/><circle cx="50.4" cy="25" r=".9" fill="#fff"/>
+      <circle cx="57" cy="26" r="2.6" fill="#3b2410"/><circle cx="57.9" cy="25" r=".9" fill="#fff"/>
+      <circle cx="46.5" cy="31" r="2" fill="#ff8fab" opacity=".85"/><circle cx="60" cy="31" r="2" fill="#ff8fab" opacity=".85"/>
+      <path d="M50.5 31.5 Q53.3 35.5 56 31.5" fill="none" stroke="#3b2410" stroke-width="2" stroke-linecap="round"/>
+      <path d="M45.5 37 L45.5 43.5 L51 40.2 Z M56.5 37 L56.5 43.5 L51 40.2 Z" fill="#3a7bff" stroke="#3b2410" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="51" cy="40.2" r="1.9" fill="#3a7bff" stroke="#3b2410" stroke-width="1.6"/>
+      <path d="M47 43.5 Q54 48.5 61 44.5" fill="none" stroke="#3b2410" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M64.5 46.5 L64.5 52.5 M61.5 53 L67.5 53" fill="none" stroke="#3b2410" stroke-width="2" stroke-linecap="round"/>
+      <path d="M59 39.5 L70 39.5 L64.5 46.5 Z" fill="#ffb703" stroke="#3b2410" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="68" cy="38" r="1.8" fill="#ff5d8f" stroke="#3b2410" stroke-width="1.3"/>
+    </symbol><symbol id="b-queen" viewBox="0 -8 72 64">
+      <g class="wing"><ellipse cx="27" cy="13" rx="8" ry="12" transform="rotate(-22 27 13)" fill="#ffffff" fill-opacity=".8" stroke="#8ecae6" stroke-width="2"/></g>
+      <g class="wing" style="animation-delay:.06s"><ellipse cx="37" cy="14" rx="7" ry="11" transform="rotate(16 37 14)" fill="#ffffff" fill-opacity=".8" stroke="#8ecae6" stroke-width="2"/></g>
+      <path d="M5 32 L15 28 L15 36 Z" fill="#3b2410"/>
+      <clipPath id="queen-bodyClip"><ellipse cx="32" cy="32" rx="20" ry="14"/></clipPath>
+      <ellipse cx="32" cy="32" rx="20" ry="14" fill="#ffc83d"/>
+      <g clip-path="url(#queen-bodyClip)">
+        <g fill="#3b2410"><rect x="20" y="10" width="6" height="40"/><rect x="31" y="10" width="6" height="40"/></g>
+        <path d="M43 14 L29 50" stroke="#3b2410" stroke-width="8"/>
+        <path d="M43 14 L29 50" stroke="#ff5d8f" stroke-width="4.5"/>
+      </g>
+      <circle cx="35.6" cy="33" r="2.6" fill="#ffb703" stroke="#3b2410" stroke-width="1.5"/>
+      <ellipse cx="32" cy="32" rx="20" ry="14" fill="none" stroke="#3b2410" stroke-width="2.5"/>
+      <path d="M48 20 Q45 11 40 9 M58 20 Q61 11 66 10" fill="none" stroke="#3b2410" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="40" cy="9" r="2.6" fill="#3b2410"/><circle cx="66" cy="10" r="2.6" fill="#3b2410"/>
+      <circle cx="53" cy="29" r="11" fill="#ffc83d" stroke="#3b2410" stroke-width="2.5"/>
+      <g transform="rotate(10 53 14)">
+        <path d="M46 20 L44.6 9.5 L49.5 14 L53 6 L56.5 14 L61.4 9.5 L60 20 Z" fill="#ffb703" stroke="#3b2410" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M46.6 17.2 H59.4" stroke="#3b2410" stroke-width="1.3"/>
+        <circle cx="53" cy="14.6" r="1.7" fill="#ff5d8f" stroke="#3b2410" stroke-width="1"/>
+        <circle cx="44.6" cy="9.3" r="1.5" fill="#fff" stroke="#3b2410" stroke-width="1"/>
+        <circle cx="53" cy="5.6" r="1.5" fill="#fff" stroke="#3b2410" stroke-width="1"/>
+        <circle cx="61.4" cy="9.3" r="1.5" fill="#fff" stroke="#3b2410" stroke-width="1"/>
+      </g>
+      <path d="M67 -4 L68 -1.2 L70.8 -0.2 L68 0.8 L67 3.6 L66 0.8 L63.2 -0.2 L66 -1.2 Z" fill="#ffb703" stroke="#3b2410" stroke-width=".9" stroke-linejoin="round"/>
+      <circle cx="49.5" cy="27" r="2.7" fill="#3b2410"/><circle cx="50.3" cy="27.9" r=".8" fill="#fff"/>
+      <circle cx="57" cy="27" r="2.7" fill="#3b2410"/><circle cx="57.8" cy="27.9" r=".8" fill="#fff"/>
+      <path d="M46.5 26.8 A3 3 0 0 1 52.5 26.8 Z M54 26.8 A3 3 0 0 1 60 26.8 Z" fill="#ffc83d" stroke="#3b2410" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M46.6 26.6 L44.4 25.4 M47.1 25 L45.5 23.2 M48.4 24.1 L47.6 22.1 M59.9 26.6 L62.1 25.4 M59.4 25 L61 23.2 M58.1 24.1 L58.9 22.1" stroke="#3b2410" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="46.3" cy="31.5" r="2.3" fill="#ff8fab" opacity=".9"/><circle cx="60.2" cy="31.5" r="2.3" fill="#ff8fab" opacity=".9"/>
+      <path d="M50.5 32.6 Q54 35.2 57 31.2" fill="none" stroke="#3b2410" stroke-width="2" stroke-linecap="round"/>
+    </symbol><symbol id="b-fuzzy" viewBox="0 0 72 56">
+      <g class="wing"><ellipse cx="22" cy="12" rx="5.5" ry="8" transform="rotate(-24 22 12)" fill="#ffffff" fill-opacity=".85" stroke="#8ecae6" stroke-width="2"/></g>
+      <g class="wing" style="animation-delay:.06s"><ellipse cx="29" cy="11" rx="5" ry="7.5" transform="rotate(14 29 11)" fill="#ffffff" fill-opacity=".85" stroke="#8ecae6" stroke-width="2"/></g>
+      <path d="M6 33 L14.5 29.5 L14.5 36.5 Z" fill="#3b2410" stroke="#3b2410" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M41 16 Q41 9 44 5.5 M47 17 Q51 10 56 8" fill="none" stroke="#3b2410" stroke-width="2" stroke-linecap="round"/>
+      <path d="M44 7.84 C39.58 4.98 42.18 1.86 44 4.46 C45.82 1.86 48.42 4.98 44 7.84 Z" fill="#ff5d8f" stroke="#3b2410" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M56 10.34 C51.58 7.48 54.18 4.36 56 6.96 C57.82 4.36 60.42 7.48 56 10.34 Z" fill="#ff5d8f" stroke="#3b2410" stroke-width="1.4" stroke-linejoin="round"/>
+      <ellipse cx="26" cy="51.5" rx="2.6" ry="2.4" fill="#3b2410"/><ellipse cx="33.5" cy="52.5" rx="2.6" ry="2.4" fill="#3b2410"/><ellipse cx="41" cy="51.5" rx="2.6" ry="2.4" fill="#3b2410"/>
+      <clipPath id="fuzzy-ballClip"><circle cx="33" cy="32" r="20"/></clipPath>
+      <circle cx="33" cy="32" r="20" fill="#ffc83d"/>
+      <g clip-path="url(#fuzzy-ballClip)">
+        <rect x="12" y="10" width="5.5" height="44" fill="#3b2410"/>
+        <path d="M22 10 L20.6 13 L23.2 16 L21.8 19 L24.3 22 L22.6 25 L24.9 28 L23 31 L25 34 L22.8 37 L24.5 40 L22.1 43 L23.6 46 L21 49 L22.4 52 L19.8 55 L31.3 55 L29.9 52 L32.5 49 L31.1 46 L33.6 43 L32 40 L34.3 37 L32.5 34 L34.5 31 L32.4 28 L34.1 25 L31.8 22 L33.3 19 L30.7 16 L32.1 13 L29.5 10 Z" fill="#fff4cc" stroke="#3b2410" stroke-width="1.2" stroke-linejoin="round"/>
+        <ellipse cx="44" cy="20" rx="5" ry="2.6" fill="#ffffff" opacity=".55" transform="rotate(-25 44 20)"/>
+      </g>
+      <circle cx="33" cy="32" r="20" fill="none" stroke="#3b2410" stroke-width="2.5"/>
+      <path d="M30 12.5 Q31 8 34 10 Q35 7 37.5 11" fill="#fff4cc" stroke="#3b2410" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="40" cy="29.5" r="4.6" fill="#3b2410"/><circle cx="48.4" cy="29.5" r="4.1" fill="#3b2410"/>
+      <circle cx="40" cy="31.3" r="2.5" fill="#3a7bff"/><circle cx="48.4" cy="31.1" r="2.2" fill="#3a7bff"/>
+      <circle cx="41.6" cy="27.7" r="1.7" fill="#fff"/><circle cx="38.6" cy="31.8" r=".85" fill="#fff"/>
+      <circle cx="49.8" cy="27.8" r="1.5" fill="#fff"/><circle cx="47.2" cy="31.5" r=".8" fill="#fff"/>
+      <ellipse cx="37.6" cy="36.4" rx="2.4" ry="1.5" fill="#ff8fab" opacity=".9"/><ellipse cx="50.2" cy="36.2" rx="2" ry="1.4" fill="#ff8fab" opacity=".9"/>
+      <path d="M42 35.6 Q43.1 37.4 44.2 35.8 Q45.3 37.4 46.4 35.6" fill="none" stroke="#3b2410" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol></defs></svg>
+<h1>Pick your bee</h1><p class="lead">Each one hovers big, flies around at game size, and is shown at the sizes it appears in the game.</p>
+<div class="grid"><section class="card"><div class="sky" data-k="classic" data-r="0.7778"><svg class="hero" viewBox="0 0 72.0 56.0" style="aspect-ratio:72.0/56.0"><use href="#b-classic"/></svg></div><h2>Classic (current)</h2><p>The two-eyed bee that’s in the game now.</p><div class="sizes"><svg style="width:78px;aspect-ratio:72.0/56.0"><use href="#b-classic"/></svg><svg style="width:60px;aspect-ratio:72.0/56.0"><use href="#b-classic"/></svg><svg style="width:44px;aspect-ratio:72.0/56.0"><use href="#b-classic"/></svg><span>game sizes</span></div></section><section class="card"><div class="sky" data-k="party" data-r="0.7778"><svg class="hero" viewBox="0 0 72.0 56.0" style="aspect-ratio:72.0/56.0"><use href="#b-party"/></svg></div><h2>Party bee</h2><p>Tilted polka-dot party hat, blue bow tie and a tiny honey martini.</p><div class="sizes"><svg style="width:78px;aspect-ratio:72.0/56.0"><use href="#b-party"/></svg><svg style="width:60px;aspect-ratio:72.0/56.0"><use href="#b-party"/></svg><svg style="width:44px;aspect-ratio:72.0/56.0"><use href="#b-party"/></svg><span>game sizes</span></div></section><section class="card"><div class="sky" data-k="queen" data-r="0.8889"><svg class="hero" viewBox="0 0 72.0 64.0" style="aspect-ratio:72.0/64.0"><use href="#b-queen"/></svg></div><h2>Queen bee</h2><p>Smug spelling champion: gold crown, long lashes, royal sash and medal.</p><div class="sizes"><svg style="width:78px;aspect-ratio:72.0/64.0"><use href="#b-queen"/></svg><svg style="width:60px;aspect-ratio:72.0/64.0"><use href="#b-queen"/></svg><svg style="width:44px;aspect-ratio:72.0/64.0"><use href="#b-queen"/></svg><span>game sizes</span></div></section><section class="card"><div class="sky" data-k="fuzzy" data-r="0.7778"><svg class="hero" viewBox="0 0 72.0 56.0" style="aspect-ratio:72.0/56.0"><use href="#b-fuzzy"/></svg></div><h2>Fuzzy baby bee</h2><p>Chonky honey-ball with a fluffy ruff, sparkly anime eyes and heart antennae.</p><div class="sizes"><svg style="width:78px;aspect-ratio:72.0/56.0"><use href="#b-fuzzy"/></svg><svg style="width:60px;aspect-ratio:72.0/56.0"><use href="#b-fuzzy"/></svg><svg style="width:44px;aspect-ratio:72.0/56.0"><use href="#b-fuzzy"/></svg><span>game sizes</span></div></section></div>
+<script>{
+const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const F=[];
+document.querySelectorAll(".sky").forEach(sky=>{for(let i=0;i<2;i++){const s=50+i*16,r=+sky.dataset.r,el=document.createElement("div");el.className="flyer";el.style.width=s+"px";el.style.height=s*r+"px";el.innerHTML=`<svg><use href="#b-${sky.dataset.k}"/></svg>`;sky.appendChild(el);F.push({sky,el,s,h:s*r,ph:Math.random()*6,sp:.006+i*.003,a:Math.random()*6});}});
+function tick(){for(const f of F){const W=f.sky.clientWidth,H=f.sky.clientHeight;f.a+=f.sp;const x=W/2+Math.cos(f.a)*(W/2-f.s/2)-f.s/2,y=H/2+Math.sin(f.a*2)*(H/2-f.h/2)-f.h/2,face=-Math.sin(f.a)<0?-1:1;f.el.style.transform=`translate(${x}px,${y+Math.sin(f.a*20)*3}px) scaleX(${face})`;}requestAnimationFrame(tick);}
+if(!red)requestAnimationFrame(tick);
+}</script></body></html>
